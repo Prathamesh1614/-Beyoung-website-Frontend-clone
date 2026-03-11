@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyoung - Online Shopping for Everyday Fashion</title>
+    <link rel="stylesheet" href="sty1.css">
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/navbar.js"></script> 
+    <script>
+    // Update cart count in navbar
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartLink = document.querySelector('.nav-links a[href="cart.html"]');
+    if (cartLink) {
+        cartLink.innerHTML += ` (<span id="cart-count">${totalItems}</span>)`;
+    }
+</script>
+<script>
+      function addToCartFromGallery(productId) {
+    // Same addToCart logic as above
+    window.location.href = 'cart.html'; // Go to cart
+}
+
+    </script>
+</head>
+<body>
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        Free Shipping Sitewide on Every Order, Don't Miss Out!!
+        <div class="right">
+        <a href="login.html" class="promo-link">Login</a>
+        <span class="divider">|</span>
+        <a href="signup.html" class="promo-link">Signup</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">BEYOUNG</div>
+        
+        <!-- Hamburger Toggle -->
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        
+        <ul class="nav-links">
+            <!-- Topwear with Dropdown -->
+            <li class="dropdown">
+                <a href="gallery.html">TOPWEAR</a>
+                <input type="checkbox" id="dropdown-topwear" class="dropdown-checkbox">
+                <label for="dropdown-topwear" class="dropdown-arrow">&#9662;</label>
+                <ul class="dropdown-menu">
+                    <li><a href="gallery.html">T-Shirts</a></li>
+                    <li><a href="gallery.html">Shirts</a></li>
+                    <li><a href="gallery.html">Polo T-Shirts</a></li>
+                    <li><a href="gallery.html">Full Sleeve T-Shirts</a></li>
+                    <li><a href="gallery.html">Oversized T-Shirts</a></li>
+                    <li><a href="gallery.html">Plain T-Shirts</a></li>
+                    <li><a href="gallery.html">Printed T-Shirts</a></li>
+                </ul>
+            </li>
+            
+            <!-- Bottomwear with Dropdown -->
+            <li class="dropdown">
+                <a href="#">BOTTOMWEAR</a>
+                <input type="checkbox" id="dropdown-bottomwear" class="dropdown-checkbox">
+                <label for="dropdown-bottomwear" class="dropdown-arrow">&#9662;</label>
+                <ul class="dropdown-menu">
+                    <li><a href="gallery.html">Cargo Joggers</a></li>
+                    <li><a href="gallery.html">Cargo Pants</a></li>
+                    <li><a href="gallery.html">Jeans</a></li>
+                    <li><a href="gallery.html">Trousers</a></li>
+                    <li><a href="gallery.html">Boxers</a></li>
+                    <li><a href="gallery.html">Pyjamas</a></li>
+                </ul>
+            </li>
+            
+            <!-- Combos -->
+            <li><a href="#">COMBOS</a></li>
+            
+            <!-- New Arrivals -->
+            <li><a href="#">NEW ARRIVALS</a></li>
+            
+            <!-- Winterwear with Dropdown -->
+            <li class="dropdown">
+                <a href="#">WINTERWEAR</a>
+                <input type="checkbox" id="dropdown-winterwear" class="dropdown-checkbox">
+                <label for="dropdown-winterwear" class="dropdown-arrow">&#9662;</label>
+                <ul class="dropdown-menu">
+                    <li><a href="#">Hoodies</a></li>
+                    <li><a href="#">Sweatshirts</a></li>
+                    <li><a href="#">Jackets</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="content">
+       <img src="img/banner.jpg" alt="banner">
+    </div>
+    <div class="text">
+        <h2>SUPER SAVING COMBOS</h2>
+        <p>Top 10 combos you can't resist</p>
+    </div>
+    <div class="img-row">
+       <img src="img/box1.jpg" alt="box1">
+       <img src="img/box2.jpg" alt="box2">
+       <img src="img/box3.jpg" alt="box3">
+    </div>
+    <div class="text-2">
+        <h2>MOST-WANTED CATEGORIES</h2>
+        <p>Loved by all, selling out fast</p>
+    </div>
+    <div class="CATEGORIES">
+        <div class="cat">
+            <a href="gallery.html"><img src="img/shirt.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/Trousers.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/Winterwear.jpg" alt="shirts"></a>
+            <a href="gallery.html"> <img src="img/cargos.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/polos.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/jeans.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/joggers.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/oversize tshirts.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/Printed_T.jpg" alt="shirts"></a>
+            <a href="gallery.html"><img src="img/plain_T.jpg" alt="shirts"></a>
+        </div>
+    </div>
+    <div class="baner">
+        <img src="img/Socks_Desktop.jpg" alt="ban">
+    </div>
+    <div class="new-A">
+        <h2>NEW ARRIVALS</h2>
+        <p>Get them before everyone else does</p>
+    </div>
+    <div class="btns">
+        <a href="gallery.html"><img src="img/view-all_btn.png" alt="button"></a>
+        <a href="gallery.html"><img src="img/shirtsbtn.png" alt="button"></a>
+        <a href="gallery.html"><img src="img/trousers-defaultbtn.png" alt="button"></a>
+        <a href="gallery.html"><img src="img/t-shirtsbtn.png" alt="button"></a>
+        <a href="gallery.html"><img src="img/polo-t-shirtsbtn.png" alt="button"></a>
+    </div> 
+
+    <div class="gallery">
+      <div class="card">
+        <img src="img/shirt1.jpg" alt="">
+        <div class="details">
+            <div class="title">Caramel Brown Recycled Check...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+      </div> 
+      
+      
+      <div class="card">
+        <img src="img/shirt2.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+    
+    <div class="card">
+        <img src="img/shirt3.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/shirt4.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/pants.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/pants2.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/pants3.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/t4.jpg" alt="">
+        <div class="details">
+            <div class="title">Beige Recycled Check Flannel...</div>
+            <div class="category">Flannel Shirts</div>
+            <span class="price">₹998</span>
+            <span class="old-price">₹2499</span>
+            <span class="offer">(60% off)</span>
+            <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+<footer class="footer">
+
+    <div class="footer-top">
+        <h2>Xclusive coupons, extra savings, and tons of EVERYDAY deals delivered straight to your inbox.</h2>
+
+        <div class="subscribe-box">
+            <input type="email" placeholder="Enter your email address">
+            <button>Subscribe</button>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+
+        <div class="footer-col">
+            <h3>SUPPORT</h3>
+            <p>Track Order</p>
+            <p>Returns & Exchange Policy</p>
+            <p>FAQ's</p>
+            <p>Term and Conditions</p>
+            <p>Privacy Policy</p>
+            <p>Shipping Policy</p>
+            <p>Contact Us</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>COMPANY</h3>
+            <p>About Us</p>
+            <p>Collaboration</p>
+            <p>Career</p>
+            <p>Media</p>
+            <p>Beyoungistan</p>
+            <p>Beyoung Blog</p>
+            <p>Sitemap</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>STORES NEAR ME</h3>
+            <p>Udaipur</p>
+            <p>Lucknow</p>
+            <p>Ahmedabad</p>
+            <p>Kota</p>
+            <p>Mirzapur</p>
+            <p>Bhilwara</p>
+            <p>More</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>LOCATION</h3>
+            <p>support@beyoung.in</p>
+            <p>Eklingpura Chouraha, Ahmedabad Main Road</p>
+            <p>(NH 8- Near Mahadev Hotel) Udaipur, India- 313002</p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

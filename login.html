@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Login Form</title>
+  <!-- <link rel="stylesheet" href="login.css"> -->
+   <style>
+   body {
+  background: #edf1f7;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(30,30,50,0.14);
+}
+
+.login-form h2 {
+  margin-bottom: 18px;
+  text-align: center;
+  color: #262626;
+}
+
+.login-form label {
+  display: block;
+  margin: 12px 0 4px 0;
+  color: #404040;
+  font-weight: 500;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 1em;
+  background: #fafafa;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  background: #5046e5;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+
+.login-form button:hover {
+  background: #312ea3;
+}
+
+.register-link {
+  text-align: center;
+  font-size: 0.96em;
+  margin-top: 15px;
+}
+
+.register-link a {
+  color: #5046e5;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 22px 10px;
+    box-shadow: 0 2px 8px rgba(30,30,50,0.13);
+  }
+
+  .login-form h2 {
+    font-size: 1.5em;
+  }
+}
+</style>
+<script>
+  // LOGIN FORM VALIDATION
+const loginForm = document.getElementById('login-form');
+
+if (loginForm) {
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault(); // stop submit for checking
+
+    const emailInput = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+
+    const emailError = document.getElementById('login-email-error');
+    const passwordError = document.getElementById('login-password-error');
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    let isValid = true;
+
+    // reset messages
+    if (emailError) emailError.textContent = '';
+    if (passwordError) passwordError.textContent = '';
+
+    // basic email check
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i; // simple pattern
+
+    if (!email) {
+      if (emailError) emailError.textContent = 'Email is required';
+      isValid = false;
+    } else if (!emailPattern.test(email)) {
+      if (emailError) emailError.textContent = 'Enter a valid email';
+      isValid = false;
+    }
+
+    if (!password) {
+      if (passwordError) passwordError.textContent = 'Password is required';
+      isValid = false;
+    } else if (password.length < 6) {
+      if (passwordError) passwordError.textContent = 'At least 6 characters';
+      isValid = false;
+    }
+
+    if (isValid) {
+      // if you want to really submit:
+      // loginForm.submit();
+      alert('Login form valid. You can send data to server now.');
+    }
+  });
+}
+
+</script>
+
+</head>
+<body>
+  <div class="login-container">
+    <form class="login-form">
+      <h2>Login</h2>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+      <button type="submit">Login</button>
+      <p class="register-link">Don't have an account? <a href="signup.html">Signup</a></p>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beyoung-Gallery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/navbar.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      /* Promo Banner */
+      .promo-banner {
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 12px 20px;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        position: sticky;
+      }
+      .right {
+        display: inline-flex;
+        margin-left: 490px;
+      }
+
+      /* Navbar Container */
+      .navbar {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      /* Logo */
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        color: #000;
+        cursor: pointer;
+      }
+
+      /* Hide Checkbox & Hamburger by Default */
+      .menu-checkbox,
+      .dropdown-checkbox {
+        display: none;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 3px;
+        background-color: #000;
+        transition: all 0.3s ease;
+      }
+
+      /* Navigation Links */
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .nav-links > li {
+        position: relative;
+      }
+
+      .nav-links > li > a {
+        color: #000;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 10px 0;
+        transition: color 0.3s ease;
+        display: inline-block;
+      }
+
+      .nav-links > li > a:hover {
+        color: #e74c3c;
+      }
+
+      /* Dropdown Arrow (Hidden on Desktop) */
+      .dropdown-arrow {
+        display: none;
+      }
+
+      /* Dropdown Menu */
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #fff;
+        min-width: 200px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        list-style: none;
+        padding: 10px 0;
+        margin-top: 10px;
+        z-index: 999;
+      }
+
+      .dropdown-menu li {
+        width: 100%;
+      }
+
+      .dropdown-menu li a {
+        display: block;
+        padding: 12px 20px;
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .dropdown-menu li a:hover {
+        background-color: #f8f8f8;
+        color: #e74c3c;
+      }
+
+      /* Show Dropdown on Hover (Desktop) */
+      .dropdown:hover .dropdown-menu {
+        display: block;
+      }
+
+      /* Content Section */
+      .content {
+        padding: 60px 40px;
+        text-align: center;
+      }
+
+      .content h1 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .content p {
+        font-size: 18px;
+        color: #666;
+      } 
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .product-card {
+    width: 100%;
+    margin: 10px 0;
+  }
+  .btn {
+    width: 100%;
+    margin: 4px 0;
+    font-size: 13px;
+  }
+  .sort-controls {
+    margin: 10px 0;
+  }
+}
+
+
+      /* ============================================
+   RESPONSIVE STYLES (Mobile & Tablet)
+   ============================================ */
+
+      @media (max-width: 900px) {
+        /* Show Hamburger Menu */
+        .hamburger {
+          display: flex;
+        }
+
+        /* Hide Nav Links by Default */
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: #fff;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          padding: 20px 0;
+          gap: 0;
+        }
+
+        /* Show Nav Links When Checkbox is Checked */
+        .menu-checkbox:checked ~ .nav-links {
+          display: flex;
+        }
+
+        /* Animate Hamburger to X */
+        .menu-checkbox:checked ~ .hamburger span:nth-child(1) {
+          transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-checkbox:checked ~ .hamburger span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .menu-checkbox:checked ~ .hamburger span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Mobile Menu Items */
+        .nav-links > li {
+          width: 100%;
+          border-bottom: 1px solid #f0f0f0;
+        }
+
+        .nav-links > li > a {
+          display: block;
+          padding: 15px 30px;
+          font-size: 16px;
+        }
+
+        /* Show Dropdown Arrow on Mobile */
+        .dropdown .dropdown-arrow {
+          display: inline-block;
+          position: absolute;
+          right: 30px;
+          top: 15px;
+          font-size: 12px;
+          color: #666;
+          cursor: pointer;
+          transition: transform 0.3s ease;
+        }
+
+        /* Rotate Arrow When Dropdown is Open */
+        /* .dropdown-checkbox:checked + .dropdown-arrow {
+        transform: rotate(180deg);
+    } */
+
+        /* Dropdown Menu for Mobile */
+        .dropdown-menu {
+          position: static;
+          box-shadow: none;
+          background-color: #f8f8f8;
+          margin-top: 0;
+          padding: 0;
+        }
+
+        /* Show Dropdown When Checkbox is Checked */
+        .dropdown-checkbox:checked ~ .dropdown-menu {
+          display: block;
+        }
+
+        /* Disable Hover on Mobile */
+        .dropdown:hover .dropdown-menu {
+          display: none;
+        }
+
+        .dropdown-menu li a {
+          padding: 12px 50px;
+          font-size: 14px;
+        }
+      }
+
+      .gallery {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px;
+        justify-content: center;
+        margin-top: 25px;
+      }
+
+      /* ---------- PRODUCT CARD ---------- */
+      .card {
+        width: 23%;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s;
+      }
+
+      .card:hover {
+        transform: scale(1.03);
+      }
+
+      /* ---------- IMAGE ---------- */
+      .card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+      }
+
+      /* ---------- TEXT PART ---------- */
+      .details {
+        padding: 12px;
+        font-family: Arial;
+      }
+
+      .title {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .category {
+        color: gray;
+        font-size: 14px;
+        margin: 3px 0;
+      }
+
+      .price {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .old-price {
+        text-decoration: line-through;
+        color: gray;
+        margin-left: 5px;
+      }
+
+      .offer {
+        color: green;
+        font-weight: bold;
+        margin-left: 5px;
+      }
+      .footer {
+    background: #121212;
+    color: white;
+    padding: 60px 80px;
+    font-family: Arial, sans-serif;
+}
+
+/* ---------- TOP TEXT + SUBSCRIBE ---------- */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.footer-top h2 {
+    width: 55%;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.subscribe-box {
+    background: white;
+    padding: 6px;
+    border-radius: 10px;
+    display: flex;
+    width: 35%;
+}
+
+.subscribe-box input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+}
+
+.subscribe-box button {
+    background: #ffde00;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ---------- BOTTOM FOOTER ---------- */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-col p {
+    color: #ccc;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.footer-col p:hover {
+    color: #fff;
+}
+@media (max-width: 600px) {
+
+    .footer {
+        padding: 30px 20px;
+    }
+
+    .footer-top h2 {
+        font-size: 18px;
+    }
+
+    .subscribe-box {
+        flex-direction: column;
+        background: transparent;
+        gap: 10px;
+    }
+
+    .subscribe-box input {
+        width: 100%;
+        border-radius: 6px;
+        padding: 10px;
+    }
+
+    .subscribe-box button {
+        width: 100%;
+        border-radius: 6px;
+        padding: 10px;
+    }
+
+    .footer-bottom {
+        grid-template-columns: 1fr;  /* ✅ All in one column */
+        gap: 25px;
+        text-align: left;
+    }
+
+    .footer-col h3 {
+        font-size: 16px;
+    }
+
+    .footer-col p {
+        font-size: 14px;
+    }
+}
+.card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+.gallery a.card {
+    flex: 0 0 22%;   /* For 4 cards per row */
+}
+
+/* Existing media queries (already present!) */
+@media (max-width: 900px) {
+  /* Hamburger menu shows, nav links stacked */
+  /* Cards and sections adjust width and spacing */
+}
+
+/* Add or enhance for smaller mobiles */
+@media (max-width: 600px) {
+  .promo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 8px;
+    font-size: 0.97em;
+  }
+  .promo-banner .right {
+    margin-left: 0;
+    justify-content: flex-end;
+    width: 100%;
+    gap: 8px;
+    font-size: 0.95em;
+  }
+  .navbar {
+    padding: 12px 10px;
+  }
+  .logo {
+    font-size: 22px;
+  }
+  .content {
+    padding: 28px 10px;
+  }
+  .gallery {
+    gap: 10px;
+    padding: 12px 5px;
+  }
+   .card{
+    width: 45%;
+  } 
+  .gallery a.card {
+    flex: 0 0 100%;
+    margin-bottom: 18px;
+  }
+  .card img {
+    height: 210px;
+  }
+  .details {
+    padding: 8px;
+    font-size: 0.98em;
+  }
+  .footer {
+    padding: 30px 10px;
+  }
+  .footer-bottom {
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    padding: 0 10px;
+    overflow-wrap: break-word;
+}
+
+.footer-col p {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    width: 100%;
+    margin: 6px 0;
+}
+
+}
+
+    </style>
+    <script>
+      function addToCartFromGallery(productId) {
+    // Same addToCart logic as above
+    window.location.href = 'cart.html'; // Go to cart
+}
+
+    </script>
+
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">BEYOUNG</div>
+
+      <!-- Hamburger Toggle -->
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox" />
+      <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="nav-links">
+        <!-- Topwear with Dropdown -->
+        <li class="dropdown">
+          <a href="#">TOPWEAR</a>
+          <input
+            type="checkbox"
+            id="dropdown-topwear"
+            class="dropdown-checkbox"
+          />
+          <label for="dropdown-topwear" class="dropdown-arrow">&#9662;</label>
+          <ul class="dropdown-menu">
+            <li><a href="#">T-Shirts</a></li>
+            <li><a href="#">Shirts</a></li>
+            <li><a href="#">Polo T-Shirts</a></li>
+            <li><a href="#">Full Sleeve T-Shirts</a></li>
+            <li><a href="#">Oversized T-Shirts</a></li>
+            <li><a href="#">Plain T-Shirts</a></li>
+            <li><a href="#">Printed T-Shirts</a></li>
+          </ul>
+        </li>
+
+        <!-- Bottomwear with Dropdown -->
+        <li class="dropdown">
+          <a href="#">BOTTOMWEAR</a>
+          <input
+            type="checkbox"
+            id="dropdown-bottomwear"
+            class="dropdown-checkbox"
+          />
+          <label for="dropdown-bottomwear" class="dropdown-arrow"
+            >&#9662;</label
+          >
+          <ul class="dropdown-menu">
+            <li><a href="#">Cargo Joggers</a></li>
+            <li><a href="#">Cargo Pants</a></li>
+            <li><a href="#">Jeans</a></li>
+            <li><a href="#">Trousers</a></li>
+            <li><a href="#">Boxers</a></li>
+            <li><a href="#">Pyjamas</a></li>
+          </ul>
+        </li>
+
+        <!-- Combos -->
+        <li><a href="#">COMBOS</a></li>
+
+        <!-- New Arrivals -->
+        <li><a href="#">NEW ARRIVALS</a></li>
+
+        <!-- Winterwear with Dropdown -->
+        <li class="dropdown">
+          <a href="#">WINTERWEAR</a>
+          <input
+            type="checkbox"
+            id="dropdown-winterwear"
+            class="dropdown-checkbox"
+          />
+          <label for="dropdown-winterwear" class="dropdown-arrow"
+            >&#9662;</label
+          >
+          <ul class="dropdown-menu">
+            <li><a href="#">Hoodies</a></li>
+            <li><a href="#">Sweatshirts</a></li>
+            <li><a href="#">Jackets</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="gallery">
+      <div class="card">
+        <img src="img/t4.jpg" alt="shirt" />
+        <div class="details">
+          <div class="title">Beige Recycled Check Flannel T-shirts</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/shirt1.jpg" alt="shirt" />
+        <div class="details">
+          <div class="title">Beige Recycled Check Flannel shirts</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/pants2.jpg" alt="pants" />
+        <div class="details">
+          <div class="title">Black Japanese Fit Pants</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/black-shirt.jpg" alt="" />
+        <div class="details">
+          <div class="title">Black Recycled Check Flannel shirt</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/jeans.jpg" alt="" />
+        <div class="details">
+          <div class="title">Japanese Blue Fit Jeans Pants</div>
+          <div class="category"> Jeans Pants</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/shirt2.jpg" alt="" />
+        <div class="details">
+          <div class="title">Brown Recycled Check Flannel Shirt</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/cargos.jpg" alt="cargos" />
+        <div class="details">
+          <div class="title">Heavy Gauge Cargo Joggers</div>
+          <div class="category">Flannel Cargo  </div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/oversize tshirts.jpg" alt="cargos" />
+        <div class="details">
+          <div class="title">Stitch In Time T-shirt</div>
+          <div class="category">Oversize T-shirts  </div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/t4.jpg" alt="shirt" />
+        <div class="details">
+          <div class="title">Beige Recycled Check Flannel T-shirts</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/black-shirt.jpg" alt="" />
+        <div class="details">
+          <div class="title">Black Recycled Check Flannel shirt</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/shirt2.jpg" alt="" />
+        <div class="details">
+          <div class="title">Brown Recycled Check Flannel Shirt</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/pants2.jpg" alt="pants" />
+        <div class="details">
+          <div class="title">Black Japanese Fit Pants</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/t4.jpg" alt="shirt" />
+        <div class="details">
+          <div class="title">Beige Recycled Check Flannel T-shirts</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img src="img/shirt2.jpg" alt="" />
+        <div class="details">
+          <div class="title">Brown Recycled Check Flannel Shirt</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/pants2.jpg" alt="pants" />
+        <div class="details">
+          <div class="title">Black Japanese Fit Pants</div>
+          <div class="category">Flannel Shirts</div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/cargos.jpg" alt="cargos" />
+        <div class="details">
+          <div class="title">Heavy Gauge Cargo Joggers</div>
+          <div class="category">Flannel Cargo  </div>
+          <span class="price">₹998</span>
+          <span class="old-price">₹2499</span>
+          <span class="offer">(60% off)</span>
+          <button class="btn btn-add-cart" onclick="addToCartFromGallery(1)">Add to Cart</button>
+
+        </div>
+      </div>
+
+    </div>
+    <footer class="footer">
+
+    <div class="footer-top">
+        <h2>Xclusive coupons, extra savings, and tons of EVERYDAY deals delivered straight to your inbox.</h2>
+
+        <div class="subscribe-box">
+            <input type="email" placeholder="Enter your email address">
+            <button>Subscribe</button>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+
+        <div class="footer-col">
+            <h3>SUPPORT</h3>
+            <p>Track Order</p>
+            <p>Returns & Exchange Policy</p>
+            <p>FAQ's</p>
+            <p>Term and Conditions</p>
+            <p>Privacy Policy</p>
+            <p>Shipping Policy</p>
+            <p>Contact Us</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>COMPANY</h3>
+            <p>About Us</p>
+            <p>Collaboration</p>
+            <p>Career</p>
+            <p>Media</p>
+            <p>Beyoungistan</p>
+            <p>Beyoung Blog</p>
+            <p>Sitemap</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>STORES NEAR ME</h3>
+            <p>Udaipur</p>
+            <p>Lucknow</p>
+            <p>Ahmedabad</p>
+            <p>Kota</p>
+            <p>Mirzapur</p>
+            <p>Bhilwara</p>
+            <p>More</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>LOCATION</h3>
+            <p>support@beyoung.in</p>
+            <p>Eklingpura Chouraha, Ahmedabad Main Road</p>
+            <p>(NH 8- Near Mahadev Hotel) Udaipur, India- 313002</p>
+        </div>
+
+    </div>
+
+</footer>
+  </body>
+</html>

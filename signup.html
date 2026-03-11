@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Register Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- <link rel="stylesheet" href="register.css"> -->
+   <style>
+    body {
+  background: #edf1f7;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 370px;
+  padding: 36px 26px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 7px 25px rgba(30,30,50,0.12);
+}
+
+.register-form h2 {
+  margin-bottom: 21px;
+  text-align: center;
+  color: #262626;
+  font-size: 1.7em;
+}
+
+.register-form label {
+  display: block;
+  margin: 13px 0 5px 0;
+  color: #404040;
+  font-weight: 500;
+}
+
+.register-form input {
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 11px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 1em;
+  background: #f9f9f9;
+}
+
+.register-form button {
+  width: 100%;
+  padding: 13px;
+  background: #4276fa;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 11px;
+  transition: background 0.18s;
+}
+
+.register-form button:hover {
+  background: #184bb5;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 1em;
+  margin-top: 18px;
+}
+
+.login-link a {
+  color: #4276fa;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 23px 7px;
+    box-shadow: 0 2px 9px rgba(30,30,50,0.11);
+  }
+
+  .register-form h2 {
+    font-size: 1.35em;
+  }
+}
+
+   </style>
+   <script>
+    // REGISTER FORM VALIDATION
+const registerForm = document.getElementById('register-form');
+
+if (registerForm) {
+  registerForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('reg-name');
+    const emailInput = document.getElementById('reg-email');
+    const passwordInput = document.getElementById('reg-password');
+    const confirmInput = document.getElementById('reg-confirm-password');
+
+    const nameError = document.getElementById('reg-name-error');
+    const emailError = document.getElementById('reg-email-error');
+    const passwordError = document.getElementById('reg-password-error');
+    const confirmError = document.getElementById('reg-confirm-error');
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+    const confirmPassword = confirmInput.value.trim();
+
+    let isValid = true;
+
+    // clear messages
+    if (nameError) nameError.textContent = '';
+    if (emailError) emailError.textContent = '';
+    if (passwordError) passwordError.textContent = '';
+    if (confirmError) confirmError.textContent = '';
+
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+
+    // name
+    if (!name) {
+      if (nameError) nameError.textContent = 'Name is required';
+      isValid = false;
+    }
+
+    // email
+    if (!email) {
+      if (emailError) emailError.textContent = 'Email is required';
+      isValid = false;
+    } else if (!emailPattern.test(email)) {
+      if (emailError) emailError.textContent = 'Enter a valid email';
+      isValid = false;
+    }
+
+    // password
+    if (!password) {
+      if (passwordError) passwordError.textContent = 'Password is required';
+      isValid = false;
+    } else if (password.length < 6) {
+      if (passwordError) passwordError.textContent = 'At least 6 characters';
+      isValid = false;
+    }
+
+    // confirm password
+    if (!confirmPassword) {
+      if (confirmError) confirmError.textContent = 'Confirm your password';
+      isValid = false;
+    } else if (password !== confirmPassword) {
+      if (confirmError) confirmError.textContent = 'Passwords do not match';
+      isValid = false;
+    }
+
+    if (isValid) {
+      // registerForm.submit();
+      alert('Registration form valid. You can send data to server now.');
+    }
+  });
+}
+
+   </script>
+</head>
+<body>
+  <div class="register-container">
+    <form class="register-form">
+      <h2>Create Account</h2>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Create a password" required>
+      <label for="confirm-password">Confirm Password</label>
+      <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+      <button type="submit">Register</button>
+      <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+</body>
+</html>
